@@ -1,0 +1,45 @@
+name: KQL validation
+
+on: [pull_request, push]
+
+permissions:
+  contents: read
+
+jobs:
+  kusto-language:
+    name: Kusto.Language static analysis
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@c2fa09f4bde5ebb9d1777cf28262a3eb3db3ced7 # v5.2.0
+        with:
+          global-json-file: global.json
+      - name: Restore locked dependencies
+        run: dotnet restore tools/KqlValidate/KqlValidate.csproj --locked-mode
+      - name: Analyze the queries, fixtures, and negative controls
+        run: >-
+          dotnet run --project tools/KqlValidate/KqlValidate.csproj --configuration Release
+          --no-restore -- application-exploitation/artex-cyberstrikeai/kql-validation.json
+
+  python-reference:
+    name: Python synthetic reference cases
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: application-exploitation/artex-cyberstrikeai
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12.16'
+      - name: Check the gateway, endpoint, and peer-write cases
+        run: |
+          python ingress/test_ingress.py
+          python endpoint/check_endpoint.py
+          python cyberstrikeai/test_peer_writes.py
+      - name: Check regenerated ingress fixtures against the committed copies
+        run: git diff --exit-code -- ingress/01_gateway_waf_fixture.kql ingress/02_langflow_login_retry_fixture.kql

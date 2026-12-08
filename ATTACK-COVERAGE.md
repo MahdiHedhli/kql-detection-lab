@@ -14,3 +14,8 @@
 | `initial-access/credential-lure-subject-spikes.kql` | `T1566.001`, `T1566.002` |
 | `incident-triage/alert-entity-expansion.kql` | `triage pivot` |
 | `incident-triage/user-device-mail-timeline-pivot.kql` | `triage pivot` |
+| `application-exploitation/artex-cyberstrikeai/ingress/01_gateway_waf.kql` | `T1190` (exploit attempt) |
+| `application-exploitation/artex-cyberstrikeai/ingress/02_langflow_login_retry.kql` | Authentication triage pivot |
+| `application-exploitation/artex-cyberstrikeai/endpoint/01-service-child.kql` | `T1059` (shell branch), `T1082` (system discovery branch) |
+| `application-exploitation/artex-cyberstrikeai/endpoint/02-child-public-connection.kql` | Egress triage pivot |
+| `application-exploitation/artex-cyberstrikeai/cyberstrikeai/peer-writes.kql` | `T1505.003` (possible web shell placement) |
