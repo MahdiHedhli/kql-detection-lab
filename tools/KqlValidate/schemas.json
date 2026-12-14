@@ -38,7 +38,12 @@
       "ProcessCreationTime": "datetime",
       "AccountName": "string",
       "InitiatingProcessFileName": "string",
-      "InitiatingProcessCommandLine": "string"
+      "InitiatingProcessCommandLine": "string",
+      "InitiatingProcessCreationTime": "datetime",
+      "InitiatingProcessId": "long",
+      "InitiatingProcessParentFileName": "string",
+      "SHA256": "string",
+      "ProcessVersionInfoOriginalFileName": "string"
     }
   },
   "DeviceNetworkEvents": {
@@ -66,7 +71,54 @@
       "FileName": "string",
       "InitiatingProcessFileName": "string",
       "ReportId": "long",
-      "ActionType": "string"
+      "ActionType": "string",
+      "InitiatingProcessCreationTime": "datetime",
+      "InitiatingProcessId": "long",
+      "InitiatingProcessParentFileName": "string",
+      "SHA256": "string"
+    }
+  },
+  "DeviceImageLoadEvents": {
+    "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceimageloadevents-table",
+    "columns": {
+      "Timestamp": "datetime",
+      "InitiatingProcessCreationTime": "datetime",
+      "ReportId": "long",
+      "InitiatingProcessId": "long",
+      "DeviceId": "string",
+      "DeviceName": "string",
+      "FileName": "string",
+      "InitiatingProcessFileName": "string",
+      "SHA256": "string"
+    }
+  },
+  "W3CIISLog": {
+    "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/w3ciislog",
+    "columns": {
+      "TimeGenerated": "datetime",
+      "Computer": "string",
+      "cIP": "string",
+      "csMethod": "string",
+      "csUriStem": "string",
+      "csUriQuery": "string",
+      "scStatus": "string",
+      "sSiteName": "string"
+    }
+  },
+  "SecurityEvent": {
+    "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/securityevent",
+    "columns": {
+      "TimeGenerated": "datetime",
+      "EventID": "int",
+      "Computer": "string",
+      "EventRecordId": "string",
+      "ObjectName": "string",
+      "ObjectType": "string",
+      "ProcessName": "string",
+      "AccessMask": "string",
+      "EventData": "string",
+      "SubjectLogonId": "string",
+      "SubjectUserSid": "string"
     }
   }
 }
