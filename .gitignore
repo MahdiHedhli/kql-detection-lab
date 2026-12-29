@@ -31,3 +31,7 @@ Icon?
 .Spotlight-V100
 .TemporaryItems
 .Trashes
+
+# KQL validator build output
+/tools/KqlValidate/bin/
+/tools/KqlValidate/obj/

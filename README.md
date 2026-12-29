@@ -2,8 +2,8 @@
 
 ![Status](https://img.shields.io/badge/status-active%20research-0b7285)
 ![Focus](https://img.shields.io/badge/focus-Entra%20ID%20%7C%20Defender%20%7C%20M365-1d3557)
-![Coverage](https://img.shields.io/badge/coverage-12%20queries%20%7C%206%20packs-6c584c)
-![Maintained](https://img.shields.io/badge/updated-2026--03--17-588157)
+![Coverage](https://img.shields.io/badge/coverage-17%20queries%20%7C%207%20packs-6c584c)
+![Maintained](https://img.shields.io/badge/updated-2026--12--04-588157)
 
 > Pure signal. No fluff. Just hunts, pivots, and ATT&CK tags for Microsoft cloud telemetry.
 
@@ -29,6 +29,7 @@ This repository focuses on real-world attacker behaviors observed in enterprise 
 | Role assignments and admin-path privilege changes | [privilege-escalation/](privilege-escalation/README.md) |
 | Initial access, phishing, and lure-driven signal | [initial-access/](initial-access/README.md) |
 | Alert expansion and cross-telemetry pivots | [incident-triage/](incident-triage/README.md) |
+| Public-facing application probes, unexpected child processes, and script writes across servers | [ARTEX and CyberStrikeAI hunt pack](application-exploitation/artex-cyberstrikeai/README.md) |
 | ATT&CK technique coverage across the repo | [ATTACK-COVERAGE.md](ATTACK-COVERAGE.md) |
 
 ## 🧠 Focus Areas
@@ -49,6 +50,7 @@ This repository focuses on real-world attacker behaviors observed in enterprise 
 | `privilege-escalation/` | Role assignments, admin activity, and escalation paths |
 | `initial-access/` | Suspicious access patterns, lure activity, and ingress signal |
 | `incident-triage/` | Reusable alert expansion and analyst pivot queries |
+| `application-exploitation/` | Application gateway, endpoint process, and file-event hunts |
 | `ATTACK-COVERAGE.md` | Repo-level ATT&CK technique index |
 
 ## 🎯 Goal

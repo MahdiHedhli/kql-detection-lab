@@ -1,0 +1,72 @@
+{
+  "AGWAccessLogs": {
+    "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/agwaccesslogs",
+    "columns": {
+      "TimeGenerated": "datetime",
+      "_ResourceId": "string",
+      "ListenerName": "string",
+      "ClientIp": "string",
+      "TransactionId": "string",
+      "OriginalRequestUriWithArgs": "string",
+      "RequestUri": "string",
+      "HttpMethod": "string",
+      "HttpStatus": "int",
+      "ServerStatus": "int"
+    }
+  },
+  "AGWFirewallLogs": {
+    "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/agwfirewalllogs",
+    "columns": {
+      "TimeGenerated": "datetime",
+      "_ResourceId": "string",
+      "TransactionId": "string",
+      "RuleId": "string",
+      "Action": "string"
+    }
+  },
+  "DeviceProcessEvents": {
+    "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table",
+    "columns": {
+      "Timestamp": "datetime",
+      "DeviceId": "string",
+      "DeviceName": "string",
+      "ReportId": "long",
+      "ActionType": "string",
+      "FileName": "string",
+      "ProcessCommandLine": "string",
+      "ProcessId": "long",
+      "ProcessCreationTime": "datetime",
+      "AccountName": "string",
+      "InitiatingProcessFileName": "string",
+      "InitiatingProcessCommandLine": "string"
+    }
+  },
+  "DeviceNetworkEvents": {
+    "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicenetworkevents-table",
+    "columns": {
+      "Timestamp": "datetime",
+      "DeviceId": "string",
+      "ReportId": "long",
+      "ActionType": "string",
+      "InitiatingProcessId": "long",
+      "InitiatingProcessCreationTime": "datetime",
+      "RemoteIPType": "string",
+      "RemoteIP": "string",
+      "RemotePort": "int",
+      "RemoteUrl": "string"
+    }
+  },
+  "DeviceFileEvents": {
+    "source": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicefileevents-table",
+    "columns": {
+      "Timestamp": "datetime",
+      "DeviceId": "string",
+      "DeviceName": "string",
+      "FolderPath": "string",
+      "FileName": "string",
+      "InitiatingProcessFileName": "string",
+      "ReportId": "long",
+      "ActionType": "string"
+    }
+  }
+}
