@@ -22,6 +22,10 @@ jobs:
         run: >-
           dotnet run --project tools/KqlValidate/KqlValidate.csproj --configuration Release
           --no-restore -- application-exploitation/artex-cyberstrikeai/kql-validation.json
+      - name: Analyze NemesIIS queries and fixtures
+        run: >-
+          dotnet run --project tools/KqlValidate/KqlValidate.csproj --configuration Release
+          --no-restore -- application-exploitation/nemesiis/kql-validation.json
 
   python-reference:
     name: Python synthetic reference cases
@@ -43,3 +47,8 @@ jobs:
           python cyberstrikeai/test_peer_writes.py
       - name: Check regenerated ingress fixtures against the committed copies
         run: git diff --exit-code -- ingress/01_gateway_waf_fixture.kql ingress/02_langflow_login_retry_fixture.kql
+      - name: Check NemesIIS reference cases and fixture consistency
+        working-directory: application-exploitation/nemesiis
+        run: |
+          python test_nemesiis.py
+          python -B verify_exports.py --self-test

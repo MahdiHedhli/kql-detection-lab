@@ -19,3 +19,11 @@
 | `application-exploitation/artex-cyberstrikeai/endpoint/01-service-child.kql` | `T1059` (shell branch), `T1082` (system discovery branch) |
 | `application-exploitation/artex-cyberstrikeai/endpoint/02-child-public-connection.kql` | Egress triage pivot |
 | `application-exploitation/artex-cyberstrikeai/cyberstrikeai/peer-writes.kql` | `T1505.003` (possible web shell placement) |
+| `application-exploitation/nemesiis/queries/01-iis-request.kql` | `T1190` (attempt lead) |
+| `application-exploitation/nemesiis/queries/02-carrier-read.kql` | `T1190` (host evidence for investigation) |
+| `application-exploitation/nemesiis/queries/03-worker-process.kql` | `T1059`, `T1082`, `T1552.001` (candidate behavior by branch) |
+| `application-exploitation/nemesiis/queries/04-rapid-compile.kql` | `T1190`, `T1059` (when the child is a command interpreter) |
+| `application-exploitation/nemesiis/queries/05-temp-compile.kql` | `T1190`, `T1059` (candidate compile and execution sequence) |
+| `application-exploitation/nemesiis/queries/06-served-writes.kql` | `T1505.003` (possible web shell placement) |
+| `application-exploitation/nemesiis/queries/07-scoped-hashes.kql` | Investigation pivot |
+| `application-exploitation/nemesiis/queries/08-vb-history.kql` | `T1190` (compilation context only) |
